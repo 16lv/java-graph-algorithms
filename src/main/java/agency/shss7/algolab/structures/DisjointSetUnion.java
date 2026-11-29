@@ -8,6 +8,7 @@ public class DisjointSetUnion {
 
     private final int[] parent;
     private final int[] rank;
+    private final int[] sizes;
     private int componentCount;
 
     public DisjointSetUnion(int size) {
@@ -16,9 +17,11 @@ public class DisjointSetUnion {
         }
         this.parent = new int[size];
         this.rank = new int[size];
+        this.sizes = new int[size];
         this.componentCount = size;
         for (int i = 0; i < size; i++) {
             parent[i] = i;
+            sizes[i] = 1;
         }
     }
 
@@ -46,14 +49,21 @@ public class DisjointSetUnion {
         }
         if (rank[rootA] < rank[rootB]) {
             parent[rootA] = rootB;
+            sizes[rootB] += sizes[rootA];
         } else if (rank[rootA] > rank[rootB]) {
             parent[rootB] = rootA;
+            sizes[rootA] += sizes[rootB];
         } else {
             parent[rootB] = rootA;
+            sizes[rootA] += sizes[rootB];
             rank[rootA]++;
         }
         componentCount--;
         return true;
+    }
+
+    public int componentSize(int node) {
+        return sizes[find(node)];
     }
 
     public boolean connected(int a, int b) {

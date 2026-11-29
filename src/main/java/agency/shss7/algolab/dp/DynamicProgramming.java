@@ -66,4 +66,32 @@ public final class DynamicProgramming {
         }
         return dp[capacity];
     }
+
+    /**
+     * Longest common subsequence length using O(min(N, M)) rolling row space.
+     */
+    public static int longestCommonSubsequence(String left, String right) {
+        if (left == null || right == null) {
+            throw new IllegalArgumentException("Input strings must not be null.");
+        }
+        String longer = left.length() >= right.length() ? left : right;
+        String shorter = left.length() >= right.length() ? right : left;
+        int[] prev = new int[shorter.length() + 1];
+        int[] curr = new int[shorter.length() + 1];
+
+        for (int i = 1; i <= longer.length(); i++) {
+            char a = longer.charAt(i - 1);
+            for (int j = 1; j <= shorter.length(); j++) {
+                if (a == shorter.charAt(j - 1)) {
+                    curr[j] = prev[j - 1] + 1;
+                } else {
+                    curr[j] = Math.max(prev[j], curr[j - 1]);
+                }
+            }
+            int[] tmp = prev;
+            prev = curr;
+            curr = tmp;
+        }
+        return prev[shorter.length()];
+    }
 }

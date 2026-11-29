@@ -246,4 +246,21 @@ class AlgorithmLaboratoryTest {
         cache.get("X");
         assertEquals(List.of("X", "Z", "Y"), cache.keysMostRecentFirst());
     }
+
+    @Test
+    void longestCommonSubsequenceAndDsuComponentSizes() {
+        assertEquals(4, DynamicProgramming.longestCommonSubsequence("AGGTAB", "GXTXAYB"));
+        assertEquals(0, DynamicProgramming.longestCommonSubsequence("ABC", ""));
+        assertThrows(IllegalArgumentException.class, () -> DynamicProgramming.longestCommonSubsequence(null, "A"));
+
+        DisjointSetUnion dsu = new DisjointSetUnion(5);
+        assertEquals(1, dsu.componentSize(0));
+        dsu.union(0, 1);
+        dsu.union(1, 2);
+        dsu.union(3, 4);
+        assertEquals(3, dsu.componentSize(0));
+        assertEquals(3, dsu.componentSize(2));
+        assertEquals(2, dsu.componentSize(4));
+        assertEquals(2, dsu.componentCount());
+    }
 }
