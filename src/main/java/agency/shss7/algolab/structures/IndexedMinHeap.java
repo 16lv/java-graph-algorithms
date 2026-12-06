@@ -60,6 +60,27 @@ public class IndexedMinHeap<K> {
         siftUp(idx);
     }
 
+    /**
+     * Updates an existing key's priority either upward or downward in O(log V) time.
+     */
+    public void updatePriority(K key, double newPriority) {
+        Objects.requireNonNull(key, "Heap key must not be null");
+        if (Double.isNaN(newPriority)) {
+            throw new IllegalArgumentException("Priority must not be NaN");
+        }
+        Integer idx = positionByKey.get(key);
+        if (idx == null) {
+            throw new NoSuchElementException("Key not present in heap: " + key);
+        }
+        double previous = heap.get(idx).priority();
+        heap.set(idx, new Entry<>(key, newPriority));
+        if (newPriority < previous) {
+            siftUp(idx);
+        } else if (newPriority > previous) {
+            siftDown(idx);
+        }
+    }
+
     public Entry<K> pollMin() {
         if (heap.isEmpty()) {
             throw new NoSuchElementException("Heap is empty");

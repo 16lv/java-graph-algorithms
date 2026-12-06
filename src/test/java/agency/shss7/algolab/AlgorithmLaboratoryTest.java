@@ -263,4 +263,28 @@ class AlgorithmLaboratoryTest {
         assertEquals(2, dsu.componentSize(4));
         assertEquals(2, dsu.componentCount());
     }
+
+    @Test
+    void indexedMinHeapUpdatePriorityIncreasesAndDecreasesSafely() {
+        IndexedMinHeap<String> heap = new IndexedMinHeap<>();
+        heap.insertOrDecreaseKey("N1", 2.0);
+        heap.insertOrDecreaseKey("N2", 5.0);
+        heap.insertOrDecreaseKey("N3", 9.0);
+
+        heap.updatePriority("N1", 12.0);
+        assertEquals("N2", heap.peekMin().key());
+        assertEquals(12.0, heap.priorityOf("N1"));
+
+        heap.updatePriority("N3", 1.5);
+        assertEquals("N3", heap.peekMin().key());
+
+        assertThrows(NoSuchElementException.class, () -> heap.updatePriority("MISSING", 1.0));
+        assertThrows(IllegalArgumentException.class, () -> heap.updatePriority("N2", Double.NaN));
+
+        assertEquals(List.of("N3", "N2", "N1"), List.of(
+            heap.pollMin().key(),
+            heap.pollMin().key(),
+            heap.pollMin().key()
+        ));
+    }
 }
