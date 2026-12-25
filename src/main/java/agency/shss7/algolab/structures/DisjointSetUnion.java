@@ -1,9 +1,5 @@
 package agency.shss7.algolab.structures;
 
-/**
- * Disjoint Set Union (Union-Find) with path compression and union by rank.
- * Supports near-constant O(alpha(N)) connectivity queries and Kruskal's MST.
- */
 public class DisjointSetUnion {
 
     private final int[] parent;

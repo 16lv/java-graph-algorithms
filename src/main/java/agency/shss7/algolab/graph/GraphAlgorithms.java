@@ -21,9 +21,6 @@ public final class GraphAlgorithms {
     private GraphAlgorithms() {
     }
 
-    /**
-     * Breadth-First Search (BFS) traversal from a starting vertex in O(V + E) time.
-     */
     public static <V> List<V> breadthFirstSearch(Map<V, List<V>> adjacency, V start) {
         if (adjacency == null || start == null) {
             throw new IllegalArgumentException("Adjacency map and start vertex must not be null");
@@ -54,9 +51,6 @@ public final class GraphAlgorithms {
         return order;
     }
 
-    /**
-     * Depth-First Search (DFS) traversal from a starting vertex in O(V + E) time.
-     */
     public static <V> List<V> depthFirstSearch(Map<V, List<V>> adjacency, V start) {
         if (adjacency == null || start == null) {
             throw new IllegalArgumentException("Adjacency map and start vertex must not be null");

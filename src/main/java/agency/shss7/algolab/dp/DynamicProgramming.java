@@ -1,8 +1,5 @@
 package agency.shss7.algolab.dp;
 
-/**
- * Dynamic programming implementations with space-optimized rolling arrays.
- */
 public final class DynamicProgramming {
 
     private DynamicProgramming() {

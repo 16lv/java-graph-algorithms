@@ -1,12 +1,5 @@
 package agency.shss7.algolab.sorting;
 
-/**
- * Sorting, binary searching, and order-statistic algorithms:
- * - Bottom-Up Iterative MergeSort O(N log N)
- * - In-place QuickSort O(N log N) average
- * - Binary Search (exact lookup and lowerBound first-index lookup) O(log N)
- * - Hoare QuickSelect for O(N) expected k-th smallest element selection
- */
 public final class SortingAndSelection {
 
     private SortingAndSelection() {

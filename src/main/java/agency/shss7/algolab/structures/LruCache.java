@@ -7,11 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/**
- * Deterministic O(1) Least Recently Used (LRU) cache backed by a hash map and
- * an intrusive doubly-linked list of sentinel-bounded nodes.
- * Not thread-safe; external synchronisation is required for concurrent access.
- */
+// Single-threaded O(1) LRU cache backed by a HashMap and doubly-linked list.
 public class LruCache<K, V> {
 
     private static final class Node<K, V> {
